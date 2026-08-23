@@ -1,0 +1,45 @@
+.heading {
+  grid-area: heading;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Two equal columns */
+  grid-template-areas:
+    "heading heading" /* Heading spans full width */
+    "group1 group2"; /* Two groups side by side */
+  column-gap: 24px;
+}
+
+.group {
+  /* background-color: hsl(0, 0%, 50%); */
+  background-color: #ebf0f4;
+  border-radius: 16px;
+
+  border: 2px solid hsl(0, 0%, 90%);
+  overflow: hidden;
+
+  display: grid;
+  place-items: center;
+}
+
+.inner {
+  position: relative;
+  display: inline-block;
+  width: 343px;
+  height: 240px; /*WHAT TO DO WITH GAPS ON SIDES */
+}
+
+.bgc-letter {
+  position: absolute;
+  top: -70%;
+  left: -40%;
+  z-index: 0;
+
+  pointer-events: none;
+  user-select: none;
+
+  font-size: 400px;
+  font-weight: semibold;
+  opacity: 0.3;
+}
