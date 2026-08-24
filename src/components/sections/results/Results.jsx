@@ -25,6 +25,7 @@ const Results = () => {
           </div>
         </Tilt>
       </div>
+      <span className={styles.additional}>+ золотая медаль <br/> “за успехи в учебе”</span>
     </section>
    );
 }

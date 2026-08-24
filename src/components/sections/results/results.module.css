@@ -97,3 +97,14 @@
   font-size: 16px;
   font-weight: medium; /*is it working?*/
 }
+
+.additional {
+  display: block;
+  font-size: 16px;
+  color: #0000007c;
+  padding-block: 25px;
+  line-height: 1.4; /*addjust*/
+  width: fit-content;
+  margin-inline-start: auto;
+  margin-inline-end: 50px;
+}
