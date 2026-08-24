@@ -1,45 +1,99 @@
 .heading {
-  grid-area: heading;
+  margin-bottom: 40px;
 }
 
-.results {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr); /* Two equal columns */
-  grid-template-areas:
-    "heading heading" /* Heading spans full width */
-    "group1 group2"; /* Two groups side by side */
+.container {
+  display: flex;
   column-gap: 24px;
+  justify-content: center;
+  /*
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  grid-template-areas:
+    "heading heading" 
+    "group1 group2"; 
+    */
 }
 
-.group {
+.inner {
+  position: relative;
   /* background-color: hsl(0, 0%, 50%); */
   background-color: #ebf0f4;
   border-radius: 16px;
+  opacity: 0.8;
+  background-image: radial-gradient(#b1c2d0 1.5px, transparent 1.5px), radial-gradient(#b1c2d0 1.5px, #ebf0f4 1.5px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
 
   border: 2px solid hsl(0, 0%, 90%);
   overflow: hidden;
 
   display: grid;
   place-items: center;
+  will-change: transform, filter;
+  transition: all 0.2s ease-out;
+
+  transform-style: preserve-3d;
+  /* WHAT IS WILL-CHANGE IMPLEMENT IF NEEDED SOMEWHERE ELSE */
+
+  &.left {
+    box-shadow: -10px 5px 10px #00000014;
+  }
+
+  &.right {
+    box-shadow: 10px 5px 10px #00000014;
+  }
+
+  &:hover {
+    /* transform: translateY(-5px); */
+    /* filter: drop-shadow(0 4px 10px #00000014) drop-shadow(0 2px 4px #0000000a); */
+    filter: drop-shadow(3px -7px 10px #00000014) drop-shadow(0 2px 4px #0000000a);
+    /* scale: 1.01; */
+  }
 }
 
-.inner {
-  position: relative;
-  display: inline-block;
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   width: 343px;
   height: 240px; /*WHAT TO DO WITH GAPS ON SIDES */
+  user-select: none;
+
+  transform: translateZ(60px);
 }
 
 .bgc-letter {
   position: absolute;
+  left: -28%;
   top: -70%;
-  left: -40%;
-  z-index: 0;
+  z-index: -1;
+
+  font-size: 400px;
+  font-weight: bold;
+
+  /* opacity: ; */
+  filter: blur(4px);
+  color: #bfc9d4;
 
   pointer-events: none;
   user-select: none;
 
-  font-size: 400px;
-  font-weight: semibold;
-  opacity: 0.3;
+  &.right {
+    left: auto;
+    right: -20%;
+  }
+}
+
+.result {
+  display: block;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.subtext {
+  vertical-align: unset;
+  font-size: 16px;
+  font-weight: medium; /*is it working?*/
 }
