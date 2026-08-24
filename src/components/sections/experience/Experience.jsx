@@ -3,8 +3,93 @@ import styles from "./experience.module.css";
 
 import Icon from "@/components/icon/Icon";
 import cardImage from "@/assets/images/work-card.jpg"
+import { useState, useRef } from 'react';
 
 const Experience = () => {
+  const [activeButton, setActiveButton] = useState(null); // null = no hover, 0 = first, 1 = second 
+  const [transitionType, setTransitionType] = useState('grow'); // 'grow' | 'slide'
+  const lastMouseY = useRef(null);
+  const lastActiveButton = useRef(null);
+
+
+  const handleMouseGapButtons = (e) => {
+    const group = e.currentTarget;
+    const buttons = group.querySelectorAll(`.${styles["button-group"]}`);
+    const mouseY = e.clientY;
+    
+    // let newActiveButton = null;
+   
+    // gap near this button
+    buttons.forEach((button, index) => {
+      const rect = button.getBoundingClientRect();
+      if (mouseY >= rect.top - 6 && mouseY <= rect.bottom + 6) {
+        setActiveButton(index); 
+      }
+    });
+
+  //   for (let index = 0; index < buttons.length; index++) {
+  //   const button = buttons[index];
+  //   const rect = button.getBoundingClientRect();
+    
+  //   // console.log(`Button ${index} rect:`, rect.top, rect.bottom);
+    
+  //   if (mouseY >= rect.top - 6 && mouseY <= rect.bottom + 6) {
+  //     // console.log(`Mouse is over button ${index}`);
+  //     newActiveButton = index;
+  //     break; // Exit loop once we find the button
+  //   }
+  // }
+
+    // Find active button with early exit
+    const buttonIndex = Array.from(buttons).findIndex(button => {
+      const { top, bottom } = button.getBoundingClientRect();
+      return mouseY >= top - 6 && mouseY <= bottom + 6;
+    });
+    // console.log( buttonIndex );
+  
+    let newActiveButton = buttonIndex !== -1 ? buttonIndex : null;
+
+    // Skip if unchanged
+    if (newActiveButton === activeButton) return;
+    
+    // Determine transition type and direction
+    if (newActiveButton !== null && lastActiveButton.current !== null) {
+      // Moving between buttons - determine direction
+      const movingDown = newActiveButton > lastActiveButton.current;
+      setTransitionType(movingDown ? 'slide-down' : 'slide-up');
+    } else if (newActiveButton !== null && lastActiveButton.current === null) {
+      // Entering from outside
+      setTransitionType('grow');
+    }
+    
+    lastActiveButton.current = newActiveButton;
+    setActiveButton(newActiveButton);
+
+
+    // // console.log('New active button:', newActiveButton);
+  
+    // // Determine transition type
+    // if (newActiveButton !== activeButton) {
+    //   if (newActiveButton !== null && lastActiveButton.current !== null) {
+    //     setTransitionType('slide');
+    //   } else if (newActiveButton !== null && lastActiveButton.current === null) {
+    //     setTransitionType('grow');
+    //   }
+      
+    //   lastActiveButton.current = newActiveButton;
+    //   setActiveButton(newActiveButton);
+    // }
+
+
+  }
+
+  const handleMouseGapLeave = () => {
+    setActiveButton(null);
+    lastActiveButton.current = null;
+    setTransitionType('grow'); // Reset for next entry
+    lastMouseY.current = null;
+  }
+
   return ( 
     <section id="exp-section" className={clsx("section", styles.exp)}>
       <h2 className="heading-2">Опыт и достижения</h2>
@@ -37,15 +122,41 @@ const Experience = () => {
         <Icon className={styles["arrow-down"]} name="arrow-down-exp" width={150} height={150}/>
 
        <div className={styles.group}>
-          <div className={styles["buttons-group"]}>
-
-            <div className={styles["button-group"]}>
-              <a className={styles["btn-inner"]} href="https://example.org" target="_blank" rel="noopener noreferrer">Github проекта</a>
+          <div className={styles["buttons-group"]}
+            onMouseMove={handleMouseGapButtons}
+            onMouseLeave={handleMouseGapLeave}
+        >
+            <div className={ 
+                clsx(
+                  styles["button-hover"], 
+                  activeButton === 0 && transitionType === 'grow' && styles["grow-from-top"],
+                  activeButton === 1 && transitionType === 'grow' && styles["grow-from-bottom"],
+                  activeButton === 0 && transitionType === 'slide-up' && styles["slide-up"],
+                  activeButton === 1 && transitionType === 'slide-down' && styles["slide-down"],
+                  activeButton === 0 && transitionType === 'slide-down' && styles["slide-down"],
+                  activeButton === 1 && transitionType === 'slide-up' && styles["slide-up"]
+                ) 
+              }></div>
+            
+            <div 
+              className={styles["button-group"]} 
+              onMouseEnter={() => {setActiveButton(0)}}
+              onMouseLeave={() => setActiveButton(null)}
+            >
+              <a className={styles["btn-inner"]} href="https://example.org" target="_blank" rel="noopener noreferrer">
+                <Icon className={styles["icon-hover"]} name="arrow-side" width={50} height={50} />Github проекта
+              </a>
               <Icon className={styles["icon-background"]}  name="github" width={250} height={250} />
             </div>
             
-            <div className={styles["button-group"]}>
-              <a className={styles["btn-inner"]} href="https://example.org" target="_blank" rel="noopener noreferrer">Исследование</a>
+            <div 
+              className={styles["button-group"]} 
+              onMouseEnter={() => setActiveButton(1)}
+              onMouseLeave={() => setActiveButton(null)}
+            >
+              <a className={styles["btn-inner"]} href="https://example.org" target="_blank" rel="noopener noreferrer">
+                <Icon className={styles["icon-hover"]} name="arrow-side" width={50} height={50} />Исследование
+              </a>
               <Icon className={styles["icon-background"]}  name="stack" width={250} height={250} />
             </div>
           </div>

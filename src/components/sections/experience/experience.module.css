@@ -85,13 +85,12 @@
 }
 
 .buttons-group {
+  position: relative;
   display: flex;
   flex-direction: column;
   row-gap: 12px;
 
   & > .button-group:first-child {
-    /* border-top-left-radius: 16px;
-    border-top-right-radius: 16px; */
     border-bottom-left-radius: 8px;
     border-bottom-right-radius: 8px;
   }
@@ -100,15 +99,114 @@
     border-top-left-radius: 8px;
     border-top-right-radius: 8px;
   }
+  &:not(:hover) .button-hover {
+    opacity: 0;
+    transition: all 0.2s ease-in-out;
+  }
 }
+
+.button-hover {
+  position: absolute;
+  left: 0;
+  border-radius: 16px;
+  width: 343px;
+  height: 135px;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+
+  /* &:is(.grow-from-bottom) {
+    background-color: red;
+  } */
+}
+
+.slide-down {
+  background-color: #ebf0f4;
+  /* top: 0; */
+  transform: translateY(calc(100% + 10px));
+  /* transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); */
+}
+
+.slide-up {
+  background-color: #ebf0f4;
+  top: 0;
+  transform: translateY(0);
+}
+
+.grow-from-top {
+  background-color: #ebf0f4;
+  top: 0;
+  height: 135px;
+  transform-origin: top;
+  animation: growFromTop 0.1s ease-out;
+}
+
+.grow-from-bottom {
+  top: 0;
+  /* bottom: 0; */
+  background-color: #ebf0f4;
+  height: 135px;
+  /* transform: translateY(0); */
+  transform-origin: bottom;
+  animation: growFromTop 0.2s ease-out;
+
+  /* bottom: 0; */
+  /* transform: translateY(0); */
+  transform: translateY(calc(100% + 10px));
+
+  /*
+  top: 0;
+  transform: translateY(0);
+
+  bottom: 0;
+  transform: translateY(calc(100% + 10px));
+  */
+}
+
+@keyframes growFromTop {
+  from {
+    height: 0;
+    opacity: 0.5;
+    filter: blur(50px);
+  }
+  to {
+    height: 135px;
+    opacity: 1;
+  }
+}
+/* @keyframes growFromBottom {
+  from {
+    height: 0;
+    opacity: 0.5;
+  }
+  to {
+    height: 135px;
+    opacity: 1;
+  }
+} */
 
 .btn-inner {
   width: 343px;
   height: 135px;
   font-size: 32px;
   font-weight: 600;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s ease-in-out;
+
+  &:hover .icon-hover {
+    opacity: 1;
+  }
+
+  &:hover {
+    padding-inline-start: 15px;
+  }
+}
+
+.icon-hover {
+  transform: rotate(-45deg);
+  transition: all 0.2s ease-in-out;
+  opacity: 0;
 }
 
 .center {
@@ -118,12 +216,15 @@
 
 .button-group {
   position: relative;
-  /* background-color: hsl(0, 0%, 50%); */
-  background-color: #ebf0f4;
   border-radius: 16px;
+  /* padding-block: 6px; because of row-gap hover doesnt work buttons-group*/
 
-  border: 2px solid hsl(0, 0%, 90%);
+  /* background-color: hsl(0, 0%, 50%); */
+  /* background-color: #ebf0f4; */
+
+  /* border: 2px solid hsl(0, 0%, 90%); */
   overflow: hidden;
+  transition: all 0.3s ease-in-out;
 }
 
 .icon-background {
@@ -137,4 +238,5 @@
 
   opacity: 0.3;
 }
+
 /* TODO: optimize images, validate css html, delete unuseful images, svgs , rem em*/
