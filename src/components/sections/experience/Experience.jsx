@@ -1,3 +1,6 @@
+
+import Tilt from 'react-parallax-tilt';
+
 import clsx from "clsx"; // do you need that 
 import styles from "./experience.module.css";
 
@@ -99,6 +102,7 @@ const Experience = () => {
           В веб разработкe я успел, и поучиться, и побыть в команде, и, конечно, набраться опыта. Где-то год я реализовывал себя в компании «преакс плэтформ» в качестве фронтенд-разработчика...
         </p>
 
+      <Tilt tiltEnable={true} transitionSpeed={300} tiltMaxAngleX={0} tiltMaxAngleY={10} trackOnWindow={true}>
         <article className={styles.card}>
 
           <img src={cardImage} alt="preax лого" width="46" height="46" />
@@ -116,6 +120,7 @@ const Experience = () => {
             <li className={styles["stack-chip"]}>React</li>
           </ul>
         </article>
+        </Tilt>
       </div>
 
 
