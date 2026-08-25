@@ -144,7 +144,7 @@ const Experience = () => {
               }></div>
             
             <div 
-              className={styles["button-group"]} 
+              className={clsx(styles["button-group"], styles.top)} 
               onMouseEnter={() => {setActiveButton(0)}}
               onMouseLeave={() => setActiveButton(null)}
             >
@@ -155,7 +155,7 @@ const Experience = () => {
             </div>
             
             <div 
-              className={styles["button-group"]} 
+              className={clsx(styles["button-group"], styles.bottom)} 
               onMouseEnter={() => setActiveButton(1)}
               onMouseLeave={() => setActiveButton(null)}
             >

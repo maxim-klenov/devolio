@@ -90,15 +90,6 @@
   flex-direction: column;
   row-gap: 12px;
 
-  & > .button-group:first-child {
-    border-bottom-left-radius: 8px;
-    border-bottom-right-radius: 8px;
-  }
-
-  & > .button-group:last-child {
-    border-top-left-radius: 8px;
-    border-top-right-radius: 8px;
-  }
   &:not(:hover) .button-hover {
     opacity: 0;
     transition: all 0.2s ease-in-out;
@@ -123,7 +114,7 @@
 .slide-down {
   background-color: #ebf0f4;
   /* top: 0; */
-  transform: translateY(calc(100% + 10px));
+  transform: translateY(calc(100% + 20px));
   /* transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); */
 }
 
@@ -152,7 +143,7 @@
 
   /* bottom: 0; */
   /* transform: translateY(0); */
-  transform: translateY(calc(100% + 10px));
+  transform: translateY(calc(100% + 20px));
 
   /*
   top: 0;
@@ -217,6 +208,7 @@
 .button-group {
   position: relative;
   border-radius: 16px;
+  border: 2px solid hsl(0, 0%, 90%);
   /* padding-block: 6px; because of row-gap hover doesnt work buttons-group*/
 
   /* background-color: hsl(0, 0%, 50%); */
@@ -225,6 +217,16 @@
   /* border: 2px solid hsl(0, 0%, 90%); */
   overflow: hidden;
   transition: all 0.3s ease-in-out;
+}
+
+.button-group.top {
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.button-group.bottom {
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
 }
 
 .icon-background {

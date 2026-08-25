@@ -4,6 +4,18 @@
 
 html {
   font-size: var(--root-percent);
+  cursor: url("../cursors/retro-arrow.png") 4 4, pointer;
+}
+
+a,
+button,
+input,
+label,
+select,
+summary,
+[role="button"],
+[onclick] {
+  cursor: url("../cursors/retro-hand.png") 4 4, pointer;
 }
 
 body {
