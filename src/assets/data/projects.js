@@ -24,6 +24,16 @@
   },
   { 
     id: 3, 
+    imageSrc:"project-bot", 
+    name: "Бот опроса", 
+    stack: ["NodeJS", "GrammyJS", "postgresql", "telegram-api"], 
+    description: "Telegram bot используемый для опроса средней и старшей школы",
+    caseLink: "####",
+    github: "https://github.com/maxim-klenov/GrammyJS-bot"
+    // https://github.com/maxim-klenov/GrammyJS-bot
+  },
+  { 
+    id: 4, 
     imageSrc:"weather-app", 
     name: "Приложение погоды", 
     stack: ["JavaScript", "CSS", "Git", "SPA"], 
@@ -33,16 +43,6 @@
     github: "https://github.com/maxim-klenov/WeatherApp-1/"
     // https://maxim-klenov.github.io/WeatherApp-1/
     // https://maxim-klenov.github.io/WeatherApp-1/
-  },
-  { 
-    id: 4, 
-    imageSrc:"project-bot", 
-    name: "Project bot", 
-    stack: ["NodeJS", "GrammyJS", "postgresql", "telegram-api"], 
-    description: "Telegram bot используемый для опроса средней и старшей школы",
-    caseLink: "####",
-    github: "https://github.com/maxim-klenov/GrammyJS-bot"
-    // https://github.com/maxim-klenov/GrammyJS-bot
   },
   { 
     id: 5, 

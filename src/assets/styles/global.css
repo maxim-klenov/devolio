@@ -2,6 +2,26 @@
 @import "./variables.css";
 @import "./normalize.css";
 
+/* #444CF7 
+https://www.magicpattern.design/tools/color-tints-shades-generator
+*/
+
+::selection {
+  background-color: #000;
+  color: white;
+}
+
+/* Vendor prefixes for broader compatibility */
+::-moz-selection {
+  background-color: #000;
+  color: white;
+}
+
+::-webkit-selection {
+  background-color: #000;
+  color: white;
+}
+
 html {
   font-size: var(--root-percent);
   cursor: url("../cursors/retro-arrow.png") 4 4, pointer;
@@ -19,8 +39,12 @@ summary,
 }
 
 body {
-  background-color: var(--color-light);
-
+  background-color: #f6f5f2;
+  background-image: linear-gradient(#1111100a 1px, transparent 1px),
+    linear-gradient(90deg, #1111100a 1px, transparent 1px);
+  background-size: 24px 24px;
+  /* var(--grid-line) - #1111100a
+     */
   font-family: var(--font-family-base);
   font-weight: 400;
   color: var(--color-dark);
@@ -40,4 +64,11 @@ body {
 
 .heading-3 {
   font-size: 1.8rem;
+}
+
+.surface {
+  box-shadow: 0 1px 2px #1111100a, 0 8px 24px #1111100f;
+  /* var shadow-card  */
+  border: 1px solid #0000;
+  position: relative;
 }

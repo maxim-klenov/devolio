@@ -1,16 +1,18 @@
 // import ScrollContainer from "@/components/ui/scrollContainer/ScrollContainer";
 import Icon from "@/components/icon/Icon";
 
+
 import styles from "./heroSection.module.css";
 import heroVid from "@/assets/images/hero.webm";
 import Button from "@/components/button/Button";
+import clsx from "clsx";
 
 const HeroSection = () => {
 
 
   return ( 
     <>
-      <section id="hero-section" aria-labelledby="heading-intro" className="section"> 
+      <section id="hero-section" aria-labelledby="heading-intro" className={clsx(styles["hero-section"], "surface", "section")}> 
         <div className={styles.intro}>
 
           <div className={styles["intro-text"]}>

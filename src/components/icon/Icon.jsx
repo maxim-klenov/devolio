@@ -5,6 +5,7 @@ import ExternalLinkIcon from './icons/ExternalLinkIcon'
 import GithubIcon from './icons/GithubIcon'
 import ArrowDownExpIcon from './icons/ArrowDownExpIcon'
 import StackIcon from './icons/StackIcon'
+import ExpandIcon from './icons/ExpandIcon'
 
 
 /** 
@@ -40,7 +41,8 @@ const icons = {
   'external-link': ExternalLinkIcon,
   'github': GithubIcon,
   'arrow-down-exp': ArrowDownExpIcon,
-  'stack': StackIcon
+  'stack': StackIcon,
+  'expand': ExpandIcon
 }
 
 const Icon = ({ name, color = "black", width = 50, height = 50, ariaLabel, ariaHidden, ...props }) => {
