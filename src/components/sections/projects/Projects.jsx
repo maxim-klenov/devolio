@@ -7,13 +7,25 @@ import Button from "@/components/button/Button";
 
 const customStyles = {
   content: {
-    top: '50%',
-    left: '50%',
-    right: 'auto',
-    bottom: 'auto',
-    marginRight: '-50%',
-    transform: 'translate(-50%, -50%)',
+    // top: '50%',
+    // left: '50%',
+    // right: 'auto',
+    // bottom: 'auto',
+    // marginRight: '-50%',
+    // transform: 'translate(-50%, -50%)',
+    "z-index": 100,
+    position: "fixed",
     opacity: "1",
+    overflow: "hidden",
+    "overscroll-behavior": "contain",
+    inset: 0,
+    background: "none",
+    border: "none",
+    "scrollbar-width": "none"
+  // width: 100%;
+  // height: 100%;
+  // position: relative;
+  // overflow: hidden auto;
   },
 };
 Modal.setAppElement('#root');
@@ -47,7 +59,7 @@ const Projects = ({ projects = [] }) => {
   };
 
   const closeModal = () => {
-    setModalOpen(false);
+    setModalOpen(false);  
   }
 
   return ( 
@@ -129,15 +141,32 @@ const Projects = ({ projects = [] }) => {
     {/*  onClick={"link" / "popup"} */}
 
 
-    <Modal isOpen={modalOpen} onRequestClose={() => setModalOpen(false)} style={customStyles}>
-      <button onClick={() => closeModal()}>close</button>
+    <Modal 
+      isOpen={modalOpen} 
+      onRequestClose={() => setModalOpen(false)} 
+      aria={{
+        labelledby: "heading",
+        describedby: "full_description"
+      }}
+      className={clsx( modalOpen && styles["modal-open-anim"], !modalOpen && styles["modal-close-anim"]  )}
+      style={customStyles}
+    >
+      <div className={styles["modal-overlay"]} aria-hidden="true" onClick={() => closeModal()}></div>
+      <div className={styles["modal-scroll"]} onClick={() => closeModal()}>
         {selectedProject && (
-          <>
+          <div className={styles["modal-card"]} onClick={(e) => e.stopPropagation()}>
             <h1>{selectedProject.name}</h1>
             <p>{selectedProject.description}</p>
-          </>
-        )}
+          </div>
+        )}  
+
+        <button className={styles["modal-close"]} onClick={() => closeModal()} aria-label="закрыть модальное окно">
+          <Icon name="close" width={20} height={20} />
+        </button>
+      </div>
+      
       </Modal>
+
     </section>
    );
 }

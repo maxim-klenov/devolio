@@ -35,7 +35,7 @@ select,
 summary,
 [role="button"],
 [onclick] {
-  cursor: url("../cursors/retro-hand.png") 4 4, pointer;
+  cursor: url("../cursors/retro-hand.png") 16 4, pointer;
 }
 
 body {
@@ -59,7 +59,7 @@ body {
 }
 
 .heading-2 {
-  font-size: 2.4rem;
+  font-size: 3rem;
 }
 
 .heading-3 {

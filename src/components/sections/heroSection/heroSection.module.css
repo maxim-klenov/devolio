@@ -1,8 +1,8 @@
 .hero-section {
   background: linear-gradient(180deg, #fafaf8 0%, #f7f6f3 100%) padding-box,
     linear-gradient(180deg, #fffffff2 0%, #eceae4 45%, #dedbd3 100%) border-box;
-  margin: calc(-1 * 12px) calc(-1 * 11px) 0;
-  /* margin-left: calc(-1 * 20px); */
+  margin-top: calc(-1 * 12px);
+  /* calc(-1 * 11px) margin left/right */
   /* var(--slab-gap) - 12px 
   var(--viewport-margin) - clamp(16px, 14px + .52vw, 20px)*/
   padding: calc(16px + 56px + 20px) clamp(24px, 3.7px + 5.19vw, 64px) 0;
@@ -25,7 +25,6 @@
   content: "";
   border-radius: inherit;
   pointer-events: none;
-  z-index: 2; /*need to do something about this*/
   inset: 0;
 
   background-color: #e5e5f7;
