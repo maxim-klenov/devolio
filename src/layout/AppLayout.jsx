@@ -1,15 +1,10 @@
-import styles from './appLayout.module.css'
-import Header from '@/components/header/Header';
+import styles from './appLayout.module.css';
 import Content from '@/components/content/Content';
 
-const AppLayout = () => {
-  return ( 
-    <div className={styles.layout}>
-      {/* header content footer */}
-      <Header />
-      <Content />
-    </div>
-   );
-}
- 
+const AppLayout = () => (
+  <div className={styles.layout}>
+    <Content />
+  </div>
+);
+
 export default AppLayout;
